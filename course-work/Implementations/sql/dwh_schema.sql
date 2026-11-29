@@ -150,7 +150,7 @@ SELECT YEAR(dt) * 10000 + MONTH(dt) * 100 + DAY(dt),
        MONTH(dt),
        DATENAME(MONTH, dt),
        DAY(dt),
-       (DATEDIFF(DAY, '19000101', dt) % 7) + 1,      -- 1900-01-01 е понеделник
+       (DATEDIFF(DAY, '19000101', dt) % 7) + 1,      -- 1900-01-01
        DATENAME(WEEKDAY, dt),
        CASE WHEN (DATEDIFF(DAY, '19000101', dt) % 7) + 1 >= 6 THEN 1 ELSE 0 END
 FROM d
