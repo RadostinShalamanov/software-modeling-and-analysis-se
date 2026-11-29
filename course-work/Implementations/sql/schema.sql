@@ -48,7 +48,7 @@ CREATE TABLE Titles (
     Type        NVARCHAR(10)  NOT NULL CHECK (Type IN ('Movie','Series')),
     ReleaseYear SMALLINT      NOT NULL,
     AgeRating   NVARCHAR(10)  NOT NULL,
-    DurationMin INT           NULL,          -- за филми
+    DurationMin INT           NULL,          
     Description NVARCHAR(1000) NULL,
     AddedAt     DATE          NOT NULL DEFAULT CAST(SYSDATETIME() AS DATE)
 );
@@ -135,15 +135,15 @@ CREATE TABLE Payments (
 );
 GO
 
-/* ---------- ИНДЕКСИ ---------- */
+/* ---------- РРЅРґРµРєСЃРё ---------- */
 CREATE INDEX IX_Viewing_Profile ON ViewingHistory(ProfileID);
 CREATE INDEX IX_Viewing_Title   ON ViewingHistory(TitleID, StartedAt);
 CREATE INDEX IX_Payments_Acc    ON Payments(AccountID, PaidAt);
 GO
 
-/* ---------- ФУНКЦИИ ---------- */
+/* ---------- Р¤СѓРЅРєС†РёРё ---------- */
 
--- Общо изгледани минути от профил
+-- РћР±С‰Рѕ РёР·РіР»РµРґР°РЅРё РјРёРЅСѓС‚Рё РѕС‚ РїСЂРѕС„РёР»
 CREATE OR ALTER FUNCTION dbo.fn_ProfileWatchMinutes (@ProfileID INT)
 RETURNS INT
 AS
@@ -154,7 +154,7 @@ BEGIN
 END;
 GO
 
--- Месечна цена на акаунта според плана
+-- Р¦РµРЅР° РЅР° РїР»Р°РЅР°
 CREATE OR ALTER FUNCTION dbo.fn_AccountMonthlyCost (@AccountID INT)
 RETURNS DECIMAL(6,2)
 AS
@@ -165,7 +165,7 @@ BEGIN
 END;
 GO
 
-/* ---------- СЪХРАНЕНА ПРОЦЕДУРА ---------- */
+/* ---------- РЎСЉС…СЂР°РЅРµРЅР° РїСЂРѕС†РµРґСѓСЂР° ---------- */
 
 CREATE OR ALTER PROCEDURE dbo.sp_AddViewing
     @ProfileID INT,
@@ -178,19 +178,19 @@ BEGIN
     SET NOCOUNT ON;
 
     IF NOT EXISTS (SELECT 1 FROM Profiles WHERE ProfileID = @ProfileID)
-        THROW 50001, 'Профилът не съществува.', 1;
+        THROW 50001, 'ГЏГ°Г®ГґГЁГ«ГєГІ Г­ГҐ Г±ГєГ№ГҐГ±ГІГўГіГўГ .', 1;
 
     IF NOT EXISTS (SELECT 1 FROM Titles WHERE TitleID = @TitleID)
-        THROW 50002, 'Заглавието не съществува.', 1;
+        THROW 50002, 'Г‡Г ГЈГ«Г ГўГЁГҐГІГ® Г­ГҐ Г±ГєГ№ГҐГ±ГІГўГіГўГ .', 1;
 
     IF @EpisodeID IS NOT NULL AND NOT EXISTS (
         SELECT 1
         FROM Episodes e JOIN Seasons s ON s.SeasonID = e.SeasonID
         WHERE e.EpisodeID = @EpisodeID AND s.TitleID = @TitleID)
-        THROW 50003, 'Епизодът не принадлежи на това заглавие.', 1;
+        THROW 50003, 'Г…ГЇГЁГ§Г®Г¤ГєГІ Г­ГҐ ГЇГ°ГЁГ­Г Г¤Г«ГҐГ¦ГЁ Г­Г  ГІГ®ГўГ  Г§Г ГЈГ«Г ГўГЁГҐ.', 1;
 
     IF @Minutes < 0
-        THROW 50004, 'Минутите не могат да са отрицателни.', 1;
+        THROW 50004, 'ГЊГЁГ­ГіГІГЁГІГҐ Г­ГҐ Г¬Г®ГЈГ ГІ Г¤Г  Г±Г  Г®ГІГ°ГЁГ¶Г ГІГҐГ«Г­ГЁ.', 1;
 
     INSERT INTO ViewingHistory (ProfileID, TitleID, EpisodeID, DeviceType, WatchedMinutes)
     VALUES (@ProfileID, @TitleID, @EpisodeID, @Device, @Minutes);
@@ -199,9 +199,9 @@ BEGIN
 END;
 GO
 
-/* ---------- ТРИГЕР ---------- */
+/* ---------- РўСЂРёРіРµСЂ ---------- */
 
--- Не позволява повече профили от лимита на плана
+-- РќРµ РїРѕР·РІРѕР»СЏРІР° РїРѕРІРµС‡Рµ РїСЂРѕС„РёР»Рё РѕС‚ Р»РёРјРёС‚Р° РЅР° РїР»Р°РЅР°
 CREATE OR ALTER TRIGGER dbo.trg_Profiles_MaxLimit
 ON Profiles
 AFTER INSERT
@@ -218,12 +218,12 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50010, 'Надвишен е максималният брой профили за плана.', 1;
+        THROW 50010, 'ГЌГ Г¤ГўГЁГёГҐГ­ ГҐ Г¬Г ГЄГ±ГЁГ¬Г Г«Г­ГЁГїГІ ГЎГ°Г®Г© ГЇГ°Г®ГґГЁГ«ГЁ Г§Г  ГЇГ«Г Г­Г .', 1;
     END
 END;
 GO
 
-/* ---------- ИЗГЛЕД (допълнителна точка) ---------- */
+/* ---------- РР·РіР»РµРґ (РґРѕРїСЉР»РЅРёС‚РµР»РЅРѕ) ---------- */
 
 CREATE OR ALTER VIEW dbo.vw_TopTitles
 AS
