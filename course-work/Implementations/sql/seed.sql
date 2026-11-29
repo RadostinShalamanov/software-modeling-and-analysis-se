@@ -3,8 +3,8 @@ USE NetflixDB;
 GO
 
 INSERT INTO Countries (Name, ISOCode) VALUES
-(N'България','BG'),(N'Германия','DE'),(N'САЩ','US'),
-(N'Франция','FR'),(N'Испания','ES'),(N'Великобритания','GB');
+(N'ГЃГєГ«ГЈГ Г°ГЁГї','BG'),(N'ГѓГҐГ°Г¬Г Г­ГЁГї','DE'),(N'Г‘ГЂГ™','US'),
+(N'Г”Г°Г Г­Г¶ГЁГї','FR'),(N'Г€Г±ГЇГ Г­ГЁГї','ES'),(N'Г‚ГҐГ«ГЁГЄГ®ГЎГ°ГЁГІГ Г­ГЁГї','GB');
 
 INSERT INTO Plans (Name, MonthlyPrice, MaxScreens, MaxProfiles, Resolution) VALUES
 ('Basic', 7.99, 1, 2, '720p'),
@@ -14,20 +14,20 @@ INSERT INTO Plans (Name, MonthlyPrice, MaxScreens, MaxProfiles, Resolution) VALU
 INSERT INTO Genres (Name) VALUES
 ('Drama'),('Comedy'),('Sci-Fi'),('Thriller'),('Action'),('Documentary'),('Horror');
 
--- Заглавия
-INSERT INTO Titles (Name, Type, ReleaseYear, AgeRating, DurationMin, Description) VALUES
-('Stranger Things','Series',2016,'TV-14',NULL,N'Свръхестествени събития в малък град.'),
-('The Crown','Series',2016,'TV-MA',NULL,N'Управлението на кралица Елизабет II.'),
-('Money Heist','Series',2017,'TV-MA',NULL,N'Обир на Кралския монетен двор.'),
-('Wednesday','Series',2022,'TV-14',NULL,N'Приключенията на Сряда Адамс.'),
-('The Irishman','Movie',2019,'R',209,N'Живот в организираната престъпност.'),
-('Bird Box','Movie',2018,'R',124,N'Оцеляване в постапокалиптичен свят.'),
-('Extraction','Movie',2020,'R',116,N'Спасителна мисия в Дака.'),
-('Roma','Movie',2018,'R',135,N'Семейна драма в Мексико Сити.'),
-('Our Planet','Series',2019,'TV-G',NULL,N'Документален филм за природата.'),
-('Glass Onion','Movie',2022,'PG-13',139,N'Детективска мистерия.');
 
--- Сезони и епизоди
+INSERT INTO Titles (Name, Type, ReleaseYear, AgeRating, DurationMin, Description) VALUES
+('Stranger Things','Series',2016,'TV-14',NULL,N'Г‘ГўГ°ГєГµГҐГ±ГІГҐГ±ГІГўГҐГ­ГЁ Г±ГєГЎГЁГІГЁГї Гў Г¬Г Г«ГєГЄ ГЈГ°Г Г¤.'),
+('The Crown','Series',2016,'TV-MA',NULL,N'Г“ГЇГ°Г ГўГ«ГҐГ­ГЁГҐГІГ® Г­Г  ГЄГ°Г Г«ГЁГ¶Г  Г…Г«ГЁГ§Г ГЎГҐГІ II.'),
+('Money Heist','Series',2017,'TV-MA',NULL,N'ГЋГЎГЁГ° Г­Г  ГЉГ°Г Г«Г±ГЄГЁГї Г¬Г®Г­ГҐГІГҐГ­ Г¤ГўГ®Г°.'),
+('Wednesday','Series',2022,'TV-14',NULL,N'ГЏГ°ГЁГЄГ«ГѕГ·ГҐГ­ГЁГїГІГ  Г­Г  Г‘Г°ГїГ¤Г  ГЂГ¤Г Г¬Г±.'),
+('The Irishman','Movie',2019,'R',209,N'Г†ГЁГўГ®ГІ Гў Г®Г°ГЈГ Г­ГЁГ§ГЁГ°Г Г­Г ГІГ  ГЇГ°ГҐГ±ГІГєГЇГ­Г®Г±ГІ.'),
+('Bird Box','Movie',2018,'R',124,N'ГЋГ¶ГҐГ«ГїГўГ Г­ГҐ Гў ГЇГ®Г±ГІГ ГЇГ®ГЄГ Г«ГЁГЇГІГЁГ·ГҐГ­ Г±ГўГїГІ.'),
+('Extraction','Movie',2020,'R',116,N'Г‘ГЇГ Г±ГЁГІГҐГ«Г­Г  Г¬ГЁГ±ГЁГї Гў Г„Г ГЄГ .'),
+('Roma','Movie',2018,'R',135,N'Г‘ГҐГ¬ГҐГ©Г­Г  Г¤Г°Г Г¬Г  Гў ГЊГҐГЄГ±ГЁГЄГ® Г‘ГЁГІГЁ.'),
+('Our Planet','Series',2019,'TV-G',NULL,N'Г„Г®ГЄГіГ¬ГҐГ­ГІГ Г«ГҐГ­ ГґГЁГ«Г¬ Г§Г  ГЇГ°ГЁГ°Г®Г¤Г ГІГ .'),
+('Glass Onion','Movie',2022,'PG-13',139,N'Г„ГҐГІГҐГЄГІГЁГўГ±ГЄГ  Г¬ГЁГ±ГІГҐГ°ГЁГї.');
+
+
 INSERT INTO Seasons (TitleID, SeasonNumber, ReleaseYear) VALUES
 (1,1,2016),(1,2,2017),(2,1,2016),(3,1,2017),(4,1,2022),(9,1,2019);
 
@@ -59,7 +59,7 @@ INSERT INTO Title_Cast (TitleID, PersonID, RoleType, CharacterName) VALUES
 (6,5,'Actor','Malorie'),(10,6,'Director',NULL),
 (10,7,'Actor','Benoit Blanc'),(4,8,'Actor','Wednesday Addams');
 
-/* ---------- Акаунти ---------- */
+/* ---------- РђРєР°СѓРЅС‚Рё ---------- */
 ;WITH n AS (
     SELECT TOP (30) ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS i
     FROM sys.all_objects
@@ -73,13 +73,13 @@ SELECT CONCAT('user', i, '@example.com'),
        CASE WHEN i % 15 = 0 THEN 'Cancelled' ELSE 'Active' END
 FROM n;
 
-/* ---------- Профили (по 2 на акаунт - в рамките на лимита) ---------- */
+/* ---------- РџСЂРѕС„РёР»Рё (РїРѕ 2 РЅР° Р°РєР°СѓРЅС‚ - РІ СЂР°РјРєРёС‚Рµ РЅР° Р»РёРјРёС‚Р°) ---------- */
 INSERT INTO Profiles (AccountID, Name, IsKids, Language)
-SELECT AccountID, N'Основен', 0, 'English' FROM Accounts;
+SELECT AccountID, N'ГЋГ±Г­Г®ГўГҐГ­', 0, 'English' FROM Accounts;
 INSERT INTO Profiles (AccountID, Name, IsKids, Language)
-SELECT AccountID, N'Деца', 1, 'Bulgarian' FROM Accounts;
+SELECT AccountID, N'Г„ГҐГ¶Г ', 1, 'Bulgarian' FROM Accounts;
 
-/* ---------- Плащания ---------- */
+/* ---------- РџР»Р°С‰Р°РЅРёСЏ ---------- */
 
 INSERT INTO Payments (AccountID, Amount, PaidAt, PaymentMethod, Status)
 SELECT a.AccountID, p.MonthlyPrice,
@@ -90,7 +90,7 @@ FROM Accounts a
 JOIN Plans p ON p.PlanID = a.PlanID
 CROSS JOIN (VALUES (0),(1),(2),(3),(4),(5)) m(k);
 
-/* ---------- ViewingHistory (~5000 реда) ---------- */
+/* ---------- ViewingHistory ---------- */
 
 IF OBJECT_ID('tempdb..#p') IS NOT NULL DROP TABLE #p;
 IF OBJECT_ID('tempdb..#t') IS NOT NULL DROP TABLE #t;
@@ -116,13 +116,13 @@ SELECT p.ProfileID,
        t.TitleID,
        NULL,
        CHOOSE(1 + r.rd % 4, 'TV', 'Mobile', 'Laptop', 'Tablet'),
-       DATEADD(MINUTE, -(r.rm % 262800), SYSDATETIME()),   -- последните ~6 месеца
+       DATEADD(MINUTE, -(r.rm % 262800), SYSDATETIME()),   -- ГЇГ®Г±Г«ГҐГ¤Г­ГЁГІГҐ ~6 Г¬ГҐГ±ГҐГ¶Г 
        5 + r.rw % 120
 FROM #r r
 JOIN #p p ON p.rn = 1 + r.rp % @pc
 JOIN #t t ON t.rn = 1 + r.rt % @tc;
 
--- Епизод за гледанията на сериали, които имат епизоди
+-- Р•РїРёР·РѕРґ Р·Р° РіР»РµРґР°РЅРёСЏ РЅР° СЃРµСЂРёР°Р»Рё, РєРѕРёС‚Рѕ РёРјР°С‚ РµРїРёР·РѕРґРё
 UPDATE v
 SET EpisodeID = (
     SELECT TOP 1 e.EpisodeID
@@ -132,7 +132,7 @@ SET EpisodeID = (
 FROM ViewingHistory v
 WHERE v.TitleID IN (SELECT DISTINCT TitleID FROM Seasons);
 
-/* ---------- Оценки ---------- */
+/* ---------- РћС†РµРЅРєРё ---------- */
 INSERT INTO Ratings (ProfileID, TitleID, Score, RatedAt)
 SELECT TOP (300) p.ProfileID, t.TitleID,
        1 + ABS(CHECKSUM(NEWID())) % 5,
@@ -147,17 +147,17 @@ FROM Profiles p CROSS JOIN Titles t
 ORDER BY NEWID();
 GO
 
-/* ---------- ТЕСТОВЕ ---------- */
--- Процедура
+/* ---------- РўРµСЃС‚РѕРІРµ ---------- */
+-- РџСЂРѕС†РµРґСѓСЂР°
 EXEC dbo.sp_AddViewing @ProfileID = 1, @TitleID = 5, @EpisodeID = NULL,
                        @Device = 'TV', @Minutes = 90;
 
--- Функции
+-- Р¤СѓРЅРєС†РёСЏ
 SELECT dbo.fn_ProfileWatchMinutes(1)  AS TotalMinutes,
        dbo.fn_AccountMonthlyCost(1)   AS MonthlyCost;
 
--- Тригер: акаунт 1 е на план Standard (макс. 4 профила) - третият и четвъртият минават, петият се отхвърля
+-- РўСЂРёРіРµСЂ: РђРєР°СѓРЅС‚ 1 Рµ РЅР° РїР»Р°РЅ Standard (РјР°РєСЃ. 4 РїСЂРѕС„РёР»Р°) - С‚СЂРµС‚РёСЏС‚ Рё С‡РµС‚РІСЉСЂС‚РёСЏС‚ РјРёРЅР°РІР°С‚, РїРµС‚РёСЏС‚ СЃРµ РѕС‚С…РІСЉСЂР»СЏ
 -- INSERT INTO Profiles (AccountID, Name) VALUES (1,'P3'),(1,'P4'),(1,'P5');
 
--- Изглед
+-- РР·РіР»РµРґ
 SELECT TOP 5 * FROM dbo.vw_TopTitles ORDER BY Views DESC;
